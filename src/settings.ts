@@ -105,10 +105,9 @@ export class StatusEmojiSettingTab extends PluginSettingTab {
 					name: "Add mapping",
 					action: () => this.editMapping(null),
 				},
-				onDelete: async (index) => {
+				onDelete: (index) => {
 					this.plugin.settings.mappings.splice(index, 1);
-					await this.plugin.saveSettings();
-					this.update();
+					void this.plugin.saveSettings().then(() => this.update());
 				},
 				items: this.plugin.settings.mappings.map((mapping) => ({
 					name: `${mapping.emoji}  ${mapping.keyword}`,
